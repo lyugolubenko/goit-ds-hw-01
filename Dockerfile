@@ -14,8 +14,9 @@ RUN poetry config virtualenvs.create false
 # 5. Копіюємо конфігураційні файли залежностей
 COPY pyproject.toml poetry.lock* /app/
 
-# 6. Встановлюємо залежності проєкту без dev-пакетів
-RUN poetry install --no-root --no-interaction --no-ansi
+# 6. Встановлюємо лише основні залежності проєкту (без dev-пакетів та
+# без інсталяції самого проєкту як пакета)
+RUN poetry install --without dev --no-root --no-interaction --no-ansi
 
 # 7. Копіюємо весь код проєкту у контейнер
 COPY . /app
